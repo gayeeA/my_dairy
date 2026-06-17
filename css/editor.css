@@ -1,0 +1,257 @@
+/* ===================================
+   RICH TEXT EDITOR
+=================================== */
+
+.notebook-editor{
+
+background:
+repeating-linear-gradient(
+#ffffff,
+#ffffff 34px,
+#d9e9ff 35px
+);
+
+min-height:400px;
+
+padding:40px;
+
+border-radius:20px;
+
+outline:none;
+
+font-size:17px;
+
+line-height:35px;
+
+color:#222;
+
+overflow-y:auto;
+
+box-shadow:
+inset 0 0 15px rgba(0,0,0,.08);
+
+transition:.3s;
+}
+
+/* Notebook Margin */
+
+.notebook-editor::before{
+
+content:"";
+
+position:absolute;
+
+left:55px;
+
+top:0;
+
+bottom:0;
+
+width:2px;
+
+background:#ffb3b3;
+}
+
+.notebook-editor:focus{
+
+box-shadow:
+0 0 0 3px rgba(122,252,255,.2);
+}
+
+/* ===================================
+EDITOR TOOLBAR
+=================================== */
+
+.toolbar{
+
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+
+padding:15px;
+
+background:
+rgba(255,255,255,.04);
+
+border-radius:16px;
+
+margin-bottom:20px;
+}
+
+.toolbar button{
+
+width:50px;
+height:50px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:16px;
+font-weight:600;
+}
+
+.toolbar button.active{
+
+background:
+linear-gradient(
+135deg,
+#ff7eb6,
+#7afcff
+);
+
+color:black;
+}
+
+/* ===================================
+HEADINGS
+=================================== */
+
+.notebook-editor h1{
+
+font-size:2rem;
+
+margin-bottom:15px;
+
+line-height:1.3;
+}
+
+.notebook-editor h2{
+
+font-size:1.5rem;
+
+margin-bottom:10px;
+}
+
+.notebook-editor h3{
+
+font-size:1.2rem;
+
+margin-bottom:8px;
+}
+
+/* ===================================
+LISTS
+=================================== */
+
+.notebook-editor ul,
+.notebook-editor ol{
+
+padding-left:30px;
+
+margin:10px 0;
+}
+
+.notebook-editor li{
+margin-bottom:8px;
+}
+
+/* ===================================
+BLOCKQUOTE
+=================================== */
+
+.notebook-editor blockquote{
+
+border-left:4px solid #7afcff;
+
+padding-left:15px;
+
+margin:15px 0;
+
+font-style:italic;
+
+opacity:.9;
+}
+
+/* ===================================
+CHECKLISTS
+=================================== */
+
+.checklist{
+
+display:flex;
+align-items:center;
+gap:10px;
+
+margin-bottom:10px;
+}
+
+/* ===================================
+ATTACHMENT PREVIEW
+=================================== */
+
+#imagePreview{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fill,minmax(140px,1fr));
+
+gap:15px;
+
+margin-top:20px;
+}
+
+.preview-card{
+
+position:relative;
+
+overflow:hidden;
+
+border-radius:16px;
+}
+
+.preview-card img{
+
+width:100%;
+height:140px;
+
+object-fit:cover;
+
+transition:.3s;
+}
+
+.preview-card:hover img{
+
+transform:scale(1.05);
+}
+
+.remove-image{
+
+position:absolute;
+
+top:8px;
+right:8px;
+
+width:28px;
+height:28px;
+
+border-radius:50%;
+
+background:red;
+
+color:white;
+
+cursor:pointer;
+
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* ===================================
+WORD STATS
+=================================== */
+
+.editor-stats{
+
+display:flex;
+
+gap:20px;
+
+margin-top:15px;
+
+font-size:.9rem;
+
+color:var(--muted);
+}

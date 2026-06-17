@@ -1,0 +1,134 @@
+/* ==========================
+SCRAPBOOK THEME
+========================== */
+
+body.scrapbook{
+
+--bg:#ffd6e8;
+
+--glass:
+rgba(255,255,255,.55);
+
+--text:#2b2b2b;
+
+--muted:#666;
+}
+
+body.scrapbook .glass{
+color:#222;
+}
+
+/* ==========================
+GLASS THEME
+========================== */
+
+body.glass{
+
+--bg:#0d1117;
+
+--glass:
+rgba(25,25,25,.65);
+
+--text:white;
+
+--muted:#bdbdbd;
+}
+
+/* ==========================
+DARK ACADEMIA
+========================== */
+
+body.dark-academia{
+
+--bg:#1b1713;
+
+--glass:
+rgba(52,42,35,.7);
+
+--text:#f5e9d0;
+
+--muted:#bba98f;
+}
+
+/* ==========================
+MINIMAL
+========================== */
+
+body.minimal{
+
+--bg:#f5f5f5;
+
+--glass:
+rgba(255,255,255,.85);
+
+--text:#222;
+
+--muted:#666;
+}
+
+body.minimal .glass{
+color:#222;
+}
+
+/* ==========================
+PINNED ENTRY
+========================== */
+
+.pinned{
+
+border:
+2px solid gold !important;
+}
+
+/* ==========================
+FAVORITE ENTRY
+========================== */
+
+.favorited{
+
+box-shadow:
+0 0 20px rgba(255,209,102,.5);
+}
+
+/* ==========================
+ANIMATIONS
+========================== */
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:
+translateY(20px);
+}
+
+to{
+opacity:1;
+transform:
+translateY(0);
+}
+}
+
+.entry-card{
+animation:fadeUp .4s ease;
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.05);
+}
+
+100%{
+transform:scale(1);
+}
+}
+
+.favorite:hover,
+.pin:hover{
+animation:pulse .6s;
+}

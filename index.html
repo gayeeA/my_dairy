@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MyDiary Space</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/editor.css">
+<link rel="stylesheet" href="css/calendar.css">
+<link rel="stylesheet" href="css/themes.css">
+
+<link
+href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="background-blur blur1"></div>
+<div class="background-blur blur2"></div>
+
+<!-- PASSWORD SCREEN -->
+
+<div id="lockScreen" class="lock-screen">
+
+<div class="lock-box glass">
+
+<h1>🔒 My Diary</h1>
+
+<p>Your private memory space</p>
+
+<input
+type="password"
+id="passwordInput"
+placeholder="Enter Password">
+
+<button id="unlockBtn">
+Unlock
+</button>
+
+<button id="createPasswordBtn">
+Create Password
+</button>
+
+</div>
+
+</div>
+
+<!-- APP -->
+
+<div id="appContainer" class="app hidden">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar glass">
+
+<div class="logo">
+
+<h1>📔 MyDiary</h1>
+
+<p>Scrapbook Journal</p>
+
+</div>
+
+<div class="profile-card">
+
+<div class="avatar">
+😊
+</div>
+
+<h3>Writer</h3>
+
+<p id="streakDays">0 Day Streak</p>
+
+</div>
+
+<div class="calendar-widget">
+
+<h3>Calendar</h3>
+
+<div id="calendar"></div>
+
+</div>
+
+<div class="theme-section">
+
+<h3>Theme</h3>
+
+<select id="themeSelect">
+
+<option value="scrapbook">
+Scrapbook
+</option>
+
+<option value="glass">
+Glass
+</option>
+
+<option value="dark-academia">
+Dark Academia
+</option>
+
+<option value="minimal">
+Minimal
+</option>
+
+</select>
+
+</div>
+
+<div class="stats-mini">
+
+<div class="mini-box">
+<span id="totalEntries">0</span>
+<p>Entries</p>
+</div>
+
+<div class="mini-box">
+<span id="favoriteCount">0</span>
+<p>Favorites</p>
+</div>
+
+</div>
+
+</aside>
+
+<!-- MAIN -->
+
+<main class="main-content">
+
+<!-- TOPBAR -->
+
+<div class="topbar glass">
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search diary entries...">
+
+<select id="moodFilter">
+
+<option value="all">
+All Moods
+</option>
+
+<option value="Happy">
+😊 Happy
+</option>
+
+<option value="Calm">
+😌 Calm
+</option>
+
+<option value="Productive">
+🚀 Productive
+</option>
+
+<option value="Reflective">
+🤔 Reflective
+</option>
+
+<option value="Sad">
+😢 Sad
+</option>
+
+</select>
+
+<button id="exportPDF">
+PDF
+</button>
+
+<button id="exportJSON">
+Backup
+</button>
+
+<input
+type="file"
+id="importJSON"
+hidden>
+
+<button
+onclick="document.getElementById('importJSON').click()">
+Import
+</button>
+
+</div>
+
+<!-- EDITOR -->
+
+<section class="editor-container glass">
+
+<div class="editor-header">
+
+<input
+type="text"
+id="entryTitle"
+placeholder="Entry Title">
+
+<select id="entryMood">
+
+<option>Happy</option>
+<option>Calm</option>
+<option>Productive</option>
+<option>Reflective</option>
+<option>Sad</option>
+
+</select>
+
+</div>
+
+<div class="toolbar">
+
+<button data-command="bold">
+B
+</button>
+
+<button data-command="italic">
+I
+</button>
+
+<button data-command="underline">
+U
+</button>
+
+<button data-command="insertUnorderedList">
+•
+</button>
+
+<button data-command="formatBlock" data-value="h1">
+H1
+</button>
+
+<button data-command="formatBlock" data-value="h2">
+H2
+</button>
+
+</div>
+
+<div
+id="editor"
+contenteditable="true"
+class="notebook-editor">
+
+</div>
+
+<div class="attachment-area">
+
+<input
+type="file"
+id="imageUpload"
+accept="image/*"
+multiple>
+
+<button id="voiceBtn">
+🎤 Voice
+</button>
+
+<button id="saveEntryBtn">
+Save Entry
+</button>
+
+</div>
+
+<div id="imagePreview"></div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="analytics glass">
+
+<h2>Writing Analytics</h2>
+
+<div class="stats-grid">
+
+<div class="stat">
+<h3 id="wordCount">0</h3>
+<p>Words</p>
+</div>
+
+<div class="stat">
+<h3 id="readingTime">0</h3>
+<p>Reading Time</p>
+</div>
+
+<div class="stat">
+<h3 id="longestEntry">0</h3>
+<p>Longest Entry</p>
+</div>
+
+<div class="stat">
+<h3 id="currentStreak">0</h3>
+<p>Streak</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- FEED -->
+
+<section>
+
+<div class="feed-header">
+
+<h2>Your Memories</h2>
+
+</div>
+
+<div
+id="entriesGrid"
+class="entries-grid">
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+<!-- FULL ENTRY MODAL -->
+
+<div id="entryModal" class="modal">
+
+<div class="modal-content glass">
+
+<span id="closeModal">
+×
+</span>
+
+<div id="modalBody"></div>
+
+</div>
+
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/export.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+</body>
+</html>
